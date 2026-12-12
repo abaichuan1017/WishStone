@@ -1,54 +1,54 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>愿石 WishStone - 管理后台</title>
-    <link rel="stylesheet" href="/style.css" />
-  </head>
-  <body>
-    <main class="container">
-      <section class="card">
-        <h1>愿石 WishStone 管理后台</h1>
-        <p class="subtitle">输入管理 Token 后可查看统计、审核会话、修改 Prompt</p>
-
-        <div class="row">
-          <input id="adminToken" type="password" placeholder="X-Admin-Token" autocomplete="off" />
-          <button id="loadBtn" class="btn">加载数据</button>
-        </div>
-        <p class="meta">管理接口默认关闭。先在服务端设置 <code>ADMIN_TOKEN</code>。</p>
-
-        <section class="block">
-          <h2>统计概览</h2>
-          <div id="stats" class="meta">未加载</div>
-        </section>
-
-        <section class="block">
-          <h2>场景配置</h2><label for="adminVenue">场馆</label><select id="adminVenue"></select><p class="meta">场景目录来自 VENUE_CONFIG。当前祝福使用本地模板；下方 Prompt 配置保存备用，尚未用于 LLM 生成。</p>
-          <div class="row">
-            <input id="roleName" placeholder="角色名" />
-          </div>
-          <div class="row">
-            <textarea id="systemPrompt" rows="3" placeholder="系统提示词"></textarea>
-          </div>
-          <div class="row">
-            <textarea id="responseStyle" rows="2" placeholder="回复风格"></textarea>
-          </div>
-          <div class="row">
-            <textarea id="forbiddenRules" rows="2" placeholder="禁止规则"></textarea>
-          </div>
-          <div class="row">
-            <button id="savePromptBtn" class="btn">保存 Prompt</button>
-          </div>
-          <p id="promptStatus" class="meta"></p>
-        </section>
-
-        <section class="block">
-          <h2>会话审核</h2>
-          <div id="sessions"></div>
-        </section>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>愿石 WishStone · 场馆管理</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/v2.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="wrap memory-header">
+    <a class="brand" href="/"><img src="/brand/wishstone-icon.svg" width="38" height="38" alt=""><span>愿石<small>WISHSTONE</small></span></a>
+    <a class="subtle" href="/">返回展厅 ↗</a>
+  </header>
+  <main class="wrap">
+    <section id="login">
+      <p class="kicker"><span class="flourish"></span>WISHSTONE</p>
+      <h1>场馆管理</h1>
+      <form class="row" id="auth">
+        <label for="adminToken" class="caption">管理密钥</label>
+        <input id="adminToken" type="password" required placeholder="输入管理密钥" autocomplete="off">
+        <button id="loadBtn" class="button primary">进入管理页</button>
+      </form>
+      <p class="caption">请先在服务端设置 <code>ADMIN_TOKEN</code>。密钥仅在当前页面使用。</p>
+    </section>
+    <p id="adminMessage" role="status"></p>
+    <div id="dashboard" hidden>
+      <div class="row spaced"><h1>场馆管理</h1><button id="logout" class="subtle">退出管理</button></div>
+      <section aria-label="统计概览">
+        <div id="stats"></div><p class="caption" id="intents"></p>
       </section>
-    </main>
-    <script src="/admin.js"></script>
-  </body>
+      <details class="block">
+        <summary>场馆提示词</summary>
+        <label for="adminVenue">选择场馆</label><select id="adminVenue"></select>
+        <p class="caption">祝福文案使用场馆模板。这里保存的提示词仅供以后接入模型时使用。</p>
+        <label for="roleName">角色名</label><input id="roleName">
+        <label for="systemPrompt">系统提示词</label><textarea id="systemPrompt" rows="3"></textarea>
+        <label for="responseStyle">回复风格</label><textarea id="responseStyle" rows="2"></textarea>
+        <label for="forbiddenRules">禁止规则</label><textarea id="forbiddenRules" rows="2"></textarea>
+        <div class="row"><button id="savePromptBtn" class="button primary">保存提示词</button>
+          <p id="promptStatus" role="status" class="caption"></p>
+        </div>
+      </details>
+      <section class="block">
+        <div class="row spaced"><h2>心愿审核</h2><button id="refresh" class="subtle">刷新</button></div>
+        <div id="sessions"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/admin.js"></script>
+</body>
 </html>

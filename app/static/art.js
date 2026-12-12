@@ -20,3 +20,25 @@ export function artFor(motif = "cong", id = "art") {
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none"><defs><linearGradient id="${prefix}-body" x1="65" y1="65" x2="215" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="${c[2]}"/><stop offset=".45" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>${shape}</svg>`;
 }
+
+// Only a file in our own /objects/ directory can be supplied by a venue.
+export function renderArt(root, item) {
+  const fallback = () => { root.innerHTML = artFor(item.motif, root.id); };
+  if (typeof item.artwork !== "string" || !/^[a-z0-9_-]+\.(webp|png|jpe?g)$/i.test(item.artwork)) {
+    fallback();
+    return;
+  }
+  const image = new Image();
+  image.alt = "";
+  image.onerror = () => { if (root.contains(image)) fallback(); };
+  image.src = "/objects/" + item.artwork;
+  root.replaceChildren(image);
+}
+
+export function renderTags(root, labels) {
+  root.replaceChildren(...labels.map(label => {
+    const tag = document.createElement("span");
+    tag.textContent = label;
+    return tag;
+  }));
+}

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""WishStone 2.0 local kiosk, API, durable sessions and NFC handoff."""
+"""WishStone local kiosk, API, durable sessions and NFC handoff."""
 from __future__ import annotations
 
 import hmac
 import json
 import mimetypes
 import os
+import re
 import secrets
 import sqlite3
 import uuid
@@ -21,6 +22,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 from domain import CATALOG, DEFAULT_VENUE_ID, VENUES, classify, make_design_brief, match_souvenirs, normalize_uid, reply_for
 from providers import ProviderError, transcribe
 
+VERSION = "2.1.0"
 ROOT = Path(__file__).resolve().parent
 STATIC_DIR = ROOT / "static"
 DATA_DIR = Path(os.environ.get("WISHSTONE_DATA_DIR", str(ROOT)))
@@ -223,8 +225,10 @@ class WishStoneHandler(SimpleHTTPRequestHandler):
     def route_get(self) -> None:
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
+        if path == "/wishstone.mp4":
+            return self.serve_movie()
         if path == "/api/health":
-            return json_response(self, {"version": "2.0.0", "asr": "configured" if os.environ.get("ASR_HTTP_URL") else "not-configured", "nlp": "local-rules", "tts": "not-configured", "model_3d": "brief-only", "nfc": "web-nfc-or-external-writer", "public_url_configured": bool(os.environ.get("PUBLIC_BASE_URL"))})
+            return json_response(self, {"version": VERSION, "asr": "configured" if os.environ.get("ASR_HTTP_URL") else "not-configured", "nlp": "local-rules", "tts": "not-configured", "model_3d": "brief-only", "nfc": "web-nfc-or-external-writer", "public_url_configured": bool(os.environ.get("PUBLIC_BASE_URL"))})
         if path == "/api/venues":
             with closing(get_conn()) as conn:
                 active = {r["id"] for r in conn.execute("SELECT id FROM venue WHERE is_active=1")}
@@ -265,6 +269,48 @@ class WishStoneHandler(SimpleHTTPRequestHandler):
             raise APIError("接口不存在", 404)
         self.path = "/blessing.html" if path.startswith("/b/") else "/admin.html" if path == "/admin" else "/index.html" if path == "/" else self.path
         return super().do_GET()
+
+    def serve_movie(self) -> None:
+        """Serve a single byte range so a kiosk can seek without reading the whole film."""
+        movie = STATIC_DIR / "wishstone.mp4"
+        if not movie.is_file():
+            raise APIError("未找到演示短片", 404)
+        size = movie.stat().st_size
+        start, end = 0, size - 1
+        match = re.fullmatch(r"bytes=([0-9]{0,18})-([0-9]{0,18})", self.headers.get("Range", ""))
+        if match:
+            first, last = match.groups()
+            if first:
+                start = int(first)
+                if last:
+                    end = min(end, int(last))
+            else:
+                start = max(0, size - int(last or 0))
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+        self.send_response(206 if match else 200)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        if match:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        remaining = end - start + 1
+        self.send_header("Content-Length", str(remaining))
+        self.end_headers()
+        with movie.open("rb") as source:
+            source.seek(start)
+            try:
+                while remaining:
+                    chunk = source.read(min(remaining, 65536))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # Closing the player or seeking cancels an in-flight stream.
 
     def do_POST(self) -> None:
         try:
@@ -472,7 +518,7 @@ class WishStoneHandler(SimpleHTTPRequestHandler):
                 version = "v" + str(int(row["version"].removeprefix("v")) + 1) if row["version"].removeprefix("v").isdigit() else row["version"] + "-next"
                 conn.execute("UPDATE prompt_template SET role_name=?, system_prompt=?, response_style=?, forbidden_rules=?, version=? WHERE id=?", (*fields, version, row["id"]))
                 conn.commit()
-                return json_response(self, {"ok": True, "version": version, "notice": "2.0 当前使用本地祝福模板；LLM 接入前，Prompt 配置仅保存备用。"})
+                return json_response(self, {"ok": True, "version": version, "notice": "当前使用本地祝福模板，提示词仅保存备用。"})
         raise APIError("接口不存在", 404)
 
 
@@ -481,7 +527,7 @@ def run() -> None:
     port = int(os.environ.get("PORT", "8080"))
     host = os.environ.get("HOST", "127.0.0.1")
     server = ThreadingHTTPServer((host, port), WishStoneHandler)
-    print(f"WishStone 2.0: http://{host}:{port}", flush=True)
+    print(f"WishStone {VERSION}: http://{host}:{port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

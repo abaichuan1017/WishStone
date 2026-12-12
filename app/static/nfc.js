@@ -6,8 +6,8 @@ export async function api(url, options = {}) {
 }
 export const post = (url, body, signal) => api(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body), signal});
 
-export async function writeAndVerify(nfc, session, onStatus, signal) {
-  if (!("NDEFReader" in window)) throw new Error("此设备不支持浏览器 NFC，请使用树莓派读写器或外部写卡工具。");
+export async function writeAndVerify(nfc, session, onStatus, signal, onReserved = () => {}) {
+  if (!("NDEFReader" in globalThis)) throw new Error("此设备不支持浏览器 NFC，请使用树莓派读写器或外部写卡工具。");
   if (!nfc.public_url_configured) throw new Error("请先为装置配置可跨设备访问的纪念页地址。");
   const controller = new AbortController();
   const cancel = () => controller.abort();
@@ -32,7 +32,8 @@ export async function writeAndVerify(nfc, session, onStatus, signal) {
             if (event.message.records.some(r => r.recordType !== "empty") && !urls.includes(nfc.url)) throw new Error("标签已有其他内容，请换一枚空白标签。");
             phase = "writing";
             // Reserve UID before writing, to reject a tag claimed by another wish.
-            await post("/api/nfc/bind", {blessing_session_id: session.id, souvenir_sku: session.selected_souvenir.sku, nfc_uid: expectedUid}, controller.signal);
+            const reservation = await post("/api/nfc/bind", {blessing_session_id: session.id, souvenir_sku: session.selected_souvenir.sku, nfc_uid: expectedUid}, controller.signal);
+            onReserved(reservation.binding);
             if (urls.includes(nfc.url)) {
               phase = "verify";
             } else {

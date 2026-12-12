@@ -6,7 +6,7 @@
       "type": "museum",
       "city": "杭州",
       "theme": "玉见初心",
-      "description": "让五千年的温润，收藏此刻的心意。",
+      "description": "从玉琮、玉璧与稻穗里，挑一件寄托心愿的纪念品。",
       "role_name": "文明守护者",
       "motif": "玉琮、玉璧、稻穗",
       "color": "jade",
@@ -22,6 +22,7 @@
             "事业"
           ],
           "motif": "cong",
+          "artwork": "cong.webp",
           "material": "树脂 / 玉色复合材料",
           "customizable": true
         },
@@ -36,6 +37,7 @@
             "人生"
           ],
           "motif": "bi",
+          "artwork": "bi.webp",
           "material": "陶瓷 / 树脂",
           "customizable": true
         },
@@ -49,6 +51,7 @@
             "爱情"
           ],
           "motif": "seed",
+          "artwork": "seed.webp",
           "material": "木质 / 树脂",
           "customizable": true
         }
