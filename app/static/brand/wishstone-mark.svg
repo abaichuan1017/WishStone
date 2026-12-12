@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
-  <title id="title">愿石 WishStone 透明单色标志</title>
-  <defs>
-    <mask id="carving" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-      <rect width="1024" height="1024" fill="#fff"/>
-      <path d="M349 457L395 596C407 634 429 645 452 612L512 520L572 612C595 645 617 634 629 596L675 457" fill="none" stroke="#000" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="512" cy="368" r="23" fill="#000"/>
-    </mask>
-  </defs>
-  <path d="M356 274C451 235 616 242 701 312C786 382 800 534 751 641C702 748 565 799 449 780C334 761 257 656 252 542C247 429 272 309 356 274Z" fill="#aa3b33" mask="url(#carving)"/>
+  <title id="title">愿石 WishStone 单色标志</title>
+  <g fill="#093e3a" transform="translate(0 22)">
+    <path d="M121 330C284 328 284 521 373 618C423 576 489 481 512 412C535 481 601 576 651 618C740 521 740 328 903 330C805 403 863 646 645 780C592 743 551 678 512 613C473 678 432 743 379 780C161 646 219 403 121 330Z"/>
+    <circle cx="512" cy="265" r="97"/>
+  </g>
 </svg>

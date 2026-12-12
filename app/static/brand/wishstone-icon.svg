@@ -1,73 +1,178 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
   <title id="title">愿石 WishStone</title>
-  <desc id="desc">朱砂色底座上，一枚折射微光的水晶愿石刻着 W 与一点心愿。</desc>
+  <desc id="desc">深青玉色的方印，一对金色弧线组成 W，托起一颗透亮的玉珠。</desc>
   <defs>
-    <linearGradient id="vermilion" x1="180" y1="64" x2="842" y2="1024" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#c65b49"/><stop offset=".5" stop-color="#aa3b33"/><stop offset="1" stop-color="#812831"/>
+    <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="109" y1="10" x2="798" y2="1042">
+      <stop offset="0" stop-color="#137069"/>
+      <stop offset=".22" stop-color="#0b4e48"/>
+      <stop offset=".51" stop-color="#093431"/>
+      <stop offset=".8" stop-color="#032124"/>
+      <stop offset="1" stop-color="#02181d"/>
     </linearGradient>
-    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="translate(330 148) rotate(61) scale(784 886)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f1b79b" stop-opacity=".22"/><stop offset="1" stop-color="#c65b49" stop-opacity="0"/>
+    <radialGradient id="depth" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(527 332) scale(543 680)">
+      <stop offset=".05" stop-color="#205a45" stop-opacity=".13"/>
+      <stop offset=".52" stop-color="#001e1b" stop-opacity=".23"/>
+      <stop offset=".86" stop-color="#001c22" stop-opacity=".61"/>
+      <stop offset="1" stop-color="#02191d"/>
     </radialGradient>
-    <linearGradient id="glass-rim" x1="96" y1="0" x2="900" y2="1024" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffffff" stop-opacity=".7"/><stop offset=".35" stop-color="#ffffff" stop-opacity="0"/><stop offset=".72" stop-color="#491523" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/>
+    <linearGradient id="mist" gradientUnits="userSpaceOnUse" x1="497" y1="598" x2="554" y2="1039">
+      <stop offset="0" stop-color="#419e87"/>
+      <stop offset=".34" stop-color="#58b594" stop-opacity=".56"/>
+      <stop offset=".58" stop-color="#19746a" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#021e22"/>
     </linearGradient>
-    <linearGradient id="surface-glint" x1="70" y1="70" x2="471" y2="589" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffebe1" stop-opacity=".18"/><stop offset="1" stop-color="#fff6ee" stop-opacity="0"/>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(136 28) rotate(-33) scale(710 231)">
+      <stop offset="0" stop-color="#c3ffee" stop-opacity=".61"/>
+      <stop offset=".34" stop-color="#83fbe5" stop-opacity=".23"/>
+      <stop offset=".75" stop-color="#1fc387" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#66fff6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(842 1033) rotate(-30) scale(690 350)">
+      <stop offset="0" stop-color="#95f4d4" stop-opacity=".39"/>
+      <stop offset=".31" stop-color="#23d6bb" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#12bf95" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#24c5af" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="facet" gradientUnits="userSpaceOnUse" x1="134" y1="36" x2="375" y2="386">
+      <stop offset="0" stop-color="#dcfff2" stop-opacity=".66"/>
+      <stop offset=".4" stop-color="#9df7ef" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#d3fffe" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="porcelain" x1="355" y1="263" x2="693" y2="779" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fffdf8" stop-opacity=".98"/><stop offset=".43" stop-color="#fff4e9" stop-opacity=".79"/><stop offset=".78" stop-color="#f4d6c7" stop-opacity=".62"/><stop offset="1" stop-color="#eab2a4" stop-opacity=".86"/>
+    <linearGradient id="bevel" gradientUnits="userSpaceOnUse" x1="211" y1="0" x2="817" y2="1024">
+      <stop offset="0" stop-color="#baffe7" stop-opacity=".6"/>
+      <stop offset=".21" stop-color="#4fceba" stop-opacity=".26"/>
+      <stop offset=".35" stop-color="#007565" stop-opacity=".37"/>
+      <stop offset=".62" stop-color="#011512" stop-opacity=".23"/>
+      <stop offset=".91" stop-color="#57c1ae" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#bffcec" stop-opacity=".4"/>
     </linearGradient>
-    <linearGradient id="edge" x1="290" y1="304" x2="681" y2="785" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f7e8d9"/><stop offset="1" stop-color="#b48b79"/>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="194" y1="0" x2="844" y2="1024">
+      <stop offset="0" stop-color="#e5fffc"/>
+      <stop offset=".24" stop-color="#8ee5d1" stop-opacity=".63"/>
+      <stop offset=".36" stop-color="#c0fff5" stop-opacity=".27"/>
+      <stop offset=".67" stop-color="#70c8ba" stop-opacity=".37"/>
+      <stop offset=".93" stop-color="#86f0cc" stop-opacity=".59"/>
+      <stop offset="1" stop-color="#c1fff3"/>
     </linearGradient>
-    <linearGradient id="incision" x1="350" y1="450" x2="666" y2="650" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8c2e2c"/><stop offset="1" stop-color="#b04a3b"/>
+    <linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="168" y1="324" x2="323" y2="785">
+      <stop offset="0" stop-color="#fff1b5"/>
+      <stop offset=".14" stop-color="#fffaeb"/>
+      <stop offset=".28" stop-color="#fdeab1"/>
+      <stop offset=".56" stop-color="#f5ca81"/>
+      <stop offset=".8" stop-color="#cd9342"/>
+      <stop offset="1" stop-color="#a76334"/>
     </linearGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#571c24" flood-opacity=".28"/>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="113" y1="336" x2="366" y2="739">
+      <stop offset="0" stop-color="#925122"/>
+      <stop offset=".31" stop-color="#dca660"/>
+      <stop offset=".58" stop-color="#f9dc99"/>
+      <stop offset=".85" stop-color="#fff8d1"/>
+      <stop offset="1" stop-color="#f5d184"/>
+    </linearGradient>
+    <linearGradient id="inlay" gradientUnits="userSpaceOnUse" x1="351" y1="725" x2="636" y2="460">
+      <stop offset="0" stop-color="#a5632c"/>
+      <stop offset=".22" stop-color="#eab76b"/>
+      <stop offset=".43" stop-color="#f6df9e"/>
+      <stop offset=".63" stop-color="#fff5ce"/>
+      <stop offset=".77" stop-color="#ffe9ac"/>
+      <stop offset="1" stop-color="#db9c49"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="498" y1="381" x2="610" y2="743">
+      <stop offset="0" stop-color="#fef8c6"/>
+      <stop offset=".45" stop-color="#ffd985"/>
+      <stop offset=".66" stop-color="#e6a753"/>
+      <stop offset=".94" stop-color="#f8d181"/>
+      <stop offset="1" stop-color="#fff6c6"/>
+    </linearGradient>
+    <linearGradient id="shadow" gradientUnits="userSpaceOnUse" x1="354" y1="727" x2="458" y2="660">
+      <stop offset=".10" stop-color="#3a1608" stop-opacity=".64"/>
+      <stop offset=".42" stop-color="#753d18" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#7f431a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="goldRim" gradientUnits="userSpaceOnUse" x1="149" y1="291" x2="681" y2="814">
+      <stop offset="0" stop-color="#fff9cf"/>
+      <stop offset=".33" stop-color="#fffae6" stop-opacity=".5"/>
+      <stop offset=".63" stop-color="#be854a" stop-opacity=".91"/>
+      <stop offset=".92" stop-color="#ffc379" stop-opacity=".49"/>
+      <stop offset="1" stop-color="#ffffca"/>
+    </linearGradient>
+
+    <radialGradient id="pearl" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(487 219) rotate(-35) scale(154 160)">
+      <stop offset="0" stop-color="#f6fff2"/>
+      <stop offset=".20" stop-color="#ebfff2"/>
+      <stop offset=".52" stop-color="#87ddc2"/>
+      <stop offset=".72" stop-color="#37a192"/>
+      <stop offset=".94" stop-color="#096459"/>
+      <stop offset="1" stop-color="#043d50"/>
+    </radialGradient>
+    <radialGradient id="refraction" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(535 331) rotate(-19) scale(80 48)">
+      <stop offset="0" stop-color="#ebffbc"/>
+      <stop offset=".65" stop-color="#92ffd9" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#54f5c6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(476 210) rotate(-32) scale(64 34)">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".41" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#f9fffb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glaze" gradientUnits="userSpaceOnUse" x1="468" y1="169" x2="547" y2="357">
+      <stop offset="0" stop-color="#fefff6"/>
+      <stop offset=".24" stop-color="#ffffff" stop-opacity=".27"/>
+      <stop offset=".62" stop-color="#bbfff5" stop-opacity=".15"/>
+      <stop offset=".94" stop-color="#f9ffcd" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".46"/>
+    </linearGradient>
+    <circle id="bead" cx="512" cy="265" r="97"/>
+    <clipPath id="sphere"><use href="#bead"/></clipPath>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="241"/></clipPath>
+    <path id="w" d="M121 330C284 328 284 521 373 618C423 576 489 481 512 412C535 481 601 576 651 618C740 521 740 328 903 330C805 403 863 646 645 780C592 743 551 678 512 613C473 678 432 743 379 780C161 646 219 403 121 330Z"/>
+    <path id="wing" d="M121 330C284 328 284 521 373 618Q441 674 379 780C161 646 219 403 121 330Z"/>
+    <path id="wingFold" d="M121 330C245 367 245 640 379 780C161 646 219 403 121 330Z"/>
+    <path id="crease" d="M373 618Q441 674 379 780C432 743 473 678 512 613L472 490Q416 588 373 618Z"/>
+    <filter id="drop" x="-35%" y="-35%" width="170%" height="200%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="15" stdDeviation="18" flood-color="#001412" flood-opacity=".8"/>
     </filter>
-    <linearGradient id="bevel" x1="310" y1="280" x2="744" y2="735" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffffff"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".1"/><stop offset=".65" stop-color="#c46b62" stop-opacity=".2"/><stop offset=".84" stop-color="#fffaf0" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/>
-    </linearGradient>
-    <linearGradient id="reflection" x1="310" y1="290" x2="555" y2="537" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="caustic" cx="0" cy="0" r="1" gradientTransform="translate(661 684) rotate(-39) scale(160 54)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fffaf6" stop-opacity=".85"/><stop offset="1" stop-color="#fffaf6" stop-opacity="0"/>
-    </radialGradient>
-    <path id="stone" d="M356 274C451 235 616 242 701 312C786 382 800 534 751 641C702 748 565 799 449 780C334 761 257 656 252 542C247 429 272 309 356 274Z"/>
-    <path id="wish" d="M349 457L395 596C407 634 429 645 452 612L512 520L572 612C595 645 617 634 629 596L675 457"/>
-    <clipPath id="base-clip"><rect width="1024" height="1024" rx="230"/></clipPath>
-    <clipPath id="stone-clip"><use href="#stone"/></clipPath>
   </defs>
-  <rect width="1024" height="1024" rx="230" fill="url(#vermilion)"/>
-  <rect width="1024" height="1024" rx="230" fill="url(#light)"/>
-  <g clip-path="url(#base-clip)">
-    <path d="M0 0H850L0 685Z" fill="url(#surface-glint)"/>
-    <rect x="15" y="15" width="994" height="994" rx="217" fill="none" stroke="url(#glass-rim)" stroke-width="9"/>
-    <path d="M46 253C46 125 126 46 254 46H511" fill="none" stroke="#fff4e9" stroke-opacity=".14" stroke-width="4" stroke-linecap="round"/>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#base)"/>
+    <rect width="1024" height="1024" fill="url(#depth)"/>
+    <path d="M-81 843C41 685 251 840 446 776S938 595 1091 350V1054H-46Z" fill="url(#mist)" opacity=".21"/>
+    <path d="M-55 751Q93 684 225 756T479 821T782 795T1078 617V1039H-55Z" fill="url(#mist)" opacity=".24"/>
+    <path d="M-71 578C140 830 193 730 316 798S542 948 846 777Q936 728 1036 778V1030H-42Z" fill="url(#mist)" opacity=".22"/>
+    <path d="M-21 700C134 699 198 781 300 817S522 774 672 807S913 1006 1043 751V1104H-21Z" fill="#001e23" opacity=".42"/>
+    <rect width="1024" height="1024" fill="url(#light)"/>
+    <rect width="1024" height="1024" fill="url(#reflection)"/>
+    <path d="M0 383V0H900Q635 35 391 199T0 458Z" fill="url(#facet)" opacity=".21"/>
+    <path fill="url(#facet)" opacity=".12" d="M0 300V0H808Q234 133 0 300Z"/>
+    <rect width="1024" height="1024" rx="241" fill="none" stroke="url(#bevel)" stroke-width="26"/>
+    <rect x="5" y="5" width="1014" height="1014" rx="236" fill="none" stroke="url(#rim)" stroke-width="5"/>
+    <path d="M24 321V240Q35 44 235 23L491 21Q240 32 216 35C89 53 26 133 24 321Z" fill="#edfff6" opacity=".45"/>
+    <path d="M598 1004L792 998C914 982 983 921 1001 783Q980 988 807 1001Z" fill="#fff5cf" opacity=".45"/>
   </g>
-  <rect x="1.5" y="1.5" width="1021" height="1021" rx="228.5" fill="none" stroke="#fff4e6" stroke-opacity=".16" stroke-width="3"/>
-  <g filter="url(#shadow)">
-    <use href="#stone" transform="translate(0 10)" fill="url(#edge)"/>
-    <use href="#stone" fill="url(#porcelain)"/>
+  <g filter="url(#drop)" transform="translate(0 22)">
+    <use href="#w" fill="#81511d" transform="translate(0 8)"/>
+    <use href="#w" fill="url(#inlay)"/>
+    <path d="M512 412C535 481 601 576 651 618Q583 674 645 780C592 743 551 678 512 613Z" fill="url(#fold)"/>
+    <g id="petal">
+      <use href="#wing" fill="url(#leaf)"/>
+      <use href="#wingFold" fill="url(#edge)"/>
+      <use href="#crease" fill="url(#shadow)"/>
+      <path d="M121 330C284 328 284 521 373 618" stroke="#fffbdd" stroke-width="6" fill="none" opacity=".75"/>
+    </g>
+    <use href="#petal" transform="translate(1024) scale(-1 1)"/>
+    <use href="#w" fill="none" stroke="url(#goldRim)" stroke-width="5"/>
+
+    <g>
+      <use href="#bead" fill="url(#pearl)"/>
+      <g clip-path="url(#sphere)">
+        <use href="#bead" fill="url(#refraction)"/>
+        <path d="M418 259Q460 293 503 243T611 251C583 203 561 171 504 168C452 172 422 209 418 259Z" fill="#fff" opacity=".09"/>
+        <path d="M433 250Q458 193 528 186Q464 192 433 250Z" fill="#fff"/>
+        <use href="#bead" fill="url(#shine)"/>
+        <ellipse cx="468" cy="210" rx="25" ry="12" transform="rotate(-33 468 210)" fill="#fff" opacity=".92"/>
+        <path d="M554 336Q594 314 598 260Q600 319 554 336" fill="#ffffe6" opacity=".86"/>
+      </g>
+      <use href="#bead" fill="none" stroke="url(#glaze)" stroke-width="6"/>
+    </g>
   </g>
-  <g clip-path="url(#stone-clip)">
-    <path d="M242 474L351 263L596 244L465 379Z" fill="url(#reflection)" opacity=".88"/>
-    <path d="M351 263L465 379L721 319L596 244Z" fill="#ffffff" fill-opacity=".16"/>
-    <path d="M721 319L687 464L776 561L794 415Z" fill="#ffffff" fill-opacity=".38"/>
-    <path d="M776 561L687 464L681 664L574 795L745 715Z" fill="#c16b69" fill-opacity=".1"/>
-    <path d="M319 659L449 780L681 664L576 726Z" fill="#fffaf4" fill-opacity=".19"/>
-    <path d="M256 560L319 659L449 780L340 735Z" fill="#ffffff" fill-opacity=".2"/>
-    <use href="#stone" fill="url(#caustic)"/>
-    <path d="M686 331L687 464L740 520" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="2"/>
-  </g>
-  <use href="#stone" fill="none" stroke="url(#bevel)" stroke-width="9"/>
-  <path d="M299 377C337 294 428 269 515 271" fill="none" stroke="#ffffff" stroke-opacity=".88" stroke-width="5" stroke-linecap="round"/>
-  <path d="M744 603C720 674 658 729 588 752" fill="none" stroke="#fff9f1" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
-  <path d="M686 314V348M669 331H703" fill="none" stroke="#fffdf8" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
-  <use href="#wish" transform="translate(0 4)" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
-  <use href="#wish" fill="none" stroke="url(#incision)" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="512" cy="371" r="23" fill="#ffffff" fill-opacity=".7"/>
-  <circle cx="512" cy="368" r="23" fill="url(#incision)"/>
 </svg>

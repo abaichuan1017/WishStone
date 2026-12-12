@@ -22,7 +22,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 from domain import CATALOG, DEFAULT_VENUE_ID, VENUES, classify, make_design_brief, match_souvenirs, normalize_uid, reply_for
 from providers import ProviderError, transcribe
 
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 ROOT = Path(__file__).resolve().parent
 STATIC_DIR = ROOT / "static"
 DATA_DIR = Path(os.environ.get("WISHSTONE_DATA_DIR", str(ROOT)))

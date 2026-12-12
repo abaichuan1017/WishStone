@@ -5,11 +5,11 @@
 <p align="center">说出心愿，带走一份专属纪念。</p>
 <p align="center"><a href="LICENSE">禁止商业与盈利使用</a></p>
 
-[![30 秒演示短片的动态预览，展示按住说话、推荐玉璧和保存心愿笺](docs/assets/wishstone.webp)](https://github.com/abaichuan1017/WishStone/releases/download/v2.1.0/WishStone-2.1.mp4)
+[![30 秒演示短片的动态预览，展示按住说话、推荐玉璧和保存心愿笺](docs/assets/wishstone.webp)](https://github.com/abaichuan1017/WishStone/releases/download/v2.1.1/WishStone-2.1.1.mp4)
 
 <p align="center">
-  <a href="https://github.com/abaichuan1017/WishStone/releases/download/v2.1.0/WishStone-2.1.mp4"><b>下载 30 秒短片 · 1080p</b></a>　·　
-  <a href="https://github.com/abaichuan1017/WishStone/releases/download/v2.1.0/WishStone-v2.1.0.zip"><b>下载 2.1.0 源码包</b></a>
+  <a href="https://github.com/abaichuan1017/WishStone/releases/download/v2.1.1/WishStone-2.1.1.mp4"><b>下载 30 秒短片 · 1080p</b></a>　·　
+  <a href="https://github.com/abaichuan1017/WishStone/releases/download/v2.1.1/WishStone-v2.1.1.zip"><b>下载 2.1.1 源码包</b></a>
 </p>
 <p align="center">
   <a href="docs/workflow.md">工作流与接口</a>　·　

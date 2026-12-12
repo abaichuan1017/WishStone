@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" rx="230" fill="#aa3b33"/>
-  <path d="M356 274C451 235 616 242 701 312C786 382 800 534 751 641C702 748 565 799 449 780C334 761 257 656 252 542C247 429 272 309 356 274Z" fill="#fff7ec"/>
-  <path d="M349 457L395 596C407 634 429 645 452 612L512 520L572 612C595 645 617 634 629 596L675 457" fill="none" stroke="#aa3b33" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="512" cy="368" r="26" fill="#aa3b33"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>愿石 WishStone</title>
+  <rect width="32" height="32" rx="7" fill="#073c39"/>
+  <circle cx="16" cy="8" r="4" fill="#a1f5d9"/>
+  <path fill="#ffda91" d="M2 10C8 10 8 16 11.5 19C13 17.5 15 15 16 13C17 15 19 17.5 20.5 19C24 16 24 10 30 10C27 14 28 22 20 26C18.4 24.8 17 23 16 21C15 23 13.6 24.8 12 26C4 22 5 14 2 10Z"/>
 </svg>
