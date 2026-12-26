@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>愿石 WishStone</title>
-  <rect width="32" height="32" rx="7" fill="#073c39"/>
-  <circle cx="16" cy="8" r="4" fill="#a1f5d9"/>
-  <path fill="#ffda91" d="M2 10C8 10 8 16 11.5 19C13 17.5 15 15 16 13C17 15 19 17.5 20.5 19C24 16 24 10 30 10C27 14 28 22 20 26C18.4 24.8 17 23 16 21C15 23 13.6 24.8 12 26C4 22 5 14 2 10Z"/>
+  <rect width="32" height="32" rx="7" fill="#faf5e8"/>
+  <path fill="#073e36" fill-rule="evenodd" d="M3 13Q8 3 17 3Q25 3 29 10Q23 9 18 10Q17 13 15 15Q22 14 29 14Q28 29 11 29L11 18Q8 20 3 21Q9 17 12 11Q7 11 3 13Z M16 19V24Q22 24 24 18Z"/>
+  <circle cx="6" cy="26" r="3" fill="#d54523"/>
 </svg>

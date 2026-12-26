@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">愿石 WishStone · 浅金石印</title>
+  <defs>
+    <linearGradient id="gold" x1="15%" y1="6%" x2="84%" y2="95%">
+      <stop offset="0" stop-color="#fff6da"/>
+      <stop offset="0.5" stop-color="#f7dfab"/>
+      <stop offset="1" stop-color="#ecca8d"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" d="M4 39C17 12 36 5 55 5C73 5 87 14 95 28Q75 26 56 30Q51 40 45 47Q69 43 96 44C94 77 74 95 31 94Q33 77 33 58Q21 67 2 70Q25 54 36 33Q19 35 4 39Z M49 60Q49 71 47 79C64 79 76 72 79 57Q64 57 49 60Z" fill="url(#gold)"/>
+  <circle cx="14" cy="84" r="9.7" fill="#fa7950"/>
+</svg>
