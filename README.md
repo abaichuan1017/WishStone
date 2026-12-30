@@ -5,10 +5,17 @@
 <p align="center">说出心愿，带走一份专属纪念。</p>
 <p align="center"><a href="LICENSE">禁止商业与盈利使用</a></p>
 
-[![30 秒演示短片的动态预览，展示按住说话、推荐玉璧和保存心愿笺](docs/assets/wishstone.webp)](https://github.com/abaichuan1017/WishStone/releases/download/v2.1.2/WishStone-2.1.2.mp4)
+[![观看《把心愿带回家》 · 愿石 WishStone · 28 秒中英双语宣传片](docs/assets/wishstone-film.jpg)](https://github.com/user-attachments/assets/d3aeabe2-d76d-4122-bd24-1465958f1267)
+
+<details>
+<summary><strong>在本页播放《把心愿带回家》 · 28 秒 · 1080p</strong></summary>
+
+https://github.com/user-attachments/assets/d3aeabe2-d76d-4122-bd24-1465958f1267
+
+</details>
 
 <p align="center">
-  <a href="https://github.com/abaichuan1017/WishStone/releases/download/v2.1.2/WishStone-2.1.2.mp4"><b>下载 30 秒短片 · 1080p</b></a>　·　
+  <a href="https://github.com/abaichuan1017/WishStone/releases/download/v2.1.2/WishStone-2.1.2.mp4"><b>下载 30 秒语音演示 · 1080p</b></a>　·　
   <a href="https://github.com/abaichuan1017/WishStone/releases/download/v2.1.2/WishStone-v2.1.2.zip"><b>下载 2.1.2 源码包</b></a>
 </p>
 <p align="center">
@@ -44,7 +51,7 @@ python3 app/server.py
 
 </details>
 
-短片使用合成样音进行本地 SenseVoice 转写，展示实际页面及导出的心愿笺。湖景与器物为 AI 生成的概念图，贴纸写入为流程示意。良渚博物馆仅作配置示例，不代表馆方合作或授权。
+28 秒宣传片用文字输入演示选款和保存心愿笺，画面取自实际页面与导出图片，点击和分类动效为后期示意。[30 秒语音演示](app/static/wishstone.mp4)使用合成样音进行本地 SenseVoice 转写，贴纸写入为流程示意。湖景与器物为 AI 生成的概念图。良渚博物馆仅作配置示例，不代表馆方合作或授权。
 
 ## 换成自己的场馆
 
