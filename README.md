@@ -5,14 +5,9 @@
 <p align="center">说出心愿，带走一份专属纪念。</p>
 <p align="center"><a href="LICENSE">禁止商业与盈利使用</a></p>
 
-[![观看《把心愿带回家》 · 愿石 WishStone · 28 秒中英双语宣传片](docs/assets/wishstone-film.jpg)](https://github.com/user-attachments/assets/d3aeabe2-d76d-4122-bd24-1465958f1267)
-
-<details>
-<summary><strong>在本页播放《把心愿带回家》 · 28 秒 · 1080p</strong></summary>
+<a name="wishstone-film"></a>
 
 https://github.com/user-attachments/assets/d3aeabe2-d76d-4122-bd24-1465958f1267
-
-</details>
 
 <p align="center">
   <a href="https://github.com/abaichuan1017/WishStone/releases/download/v2.1.2/WishStone-2.1.2.mp4"><b>下载 30 秒语音演示 · 1080p</b></a>　·　
@@ -43,7 +38,9 @@ python3 app/server.py
 ![转写结果、三类心愿和推荐的玉璧](docs/assets/wish-result.png)
 
 <details>
-<summary><strong>查看展厅首页与手机心愿笺</strong></summary>
+<summary><strong>查看宣传片封面、展厅首页与手机心愿笺</strong></summary>
+
+[![回到《把心愿带回家》播放器 · 28 秒 · 1080p](docs/assets/wishstone-film.jpg)](#wishstone-film)
 
 ![愿石展厅首页，按住说话或写下心愿](docs/assets/kiosk-desktop.png)
 
